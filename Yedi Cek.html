@@ -222,7 +222,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .daily-b b{font-size:17px}
 .daily-b small{font-size:13px}
 .daily-b .go{font-family:var(--display);font-size:15px;background:#1d2a12;color:var(--leaf);padding:8px 12px;border-radius:12px;flex:none}
-.qts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qt{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--seat);border:2px solid var(--line);border-radius:16px;padding:14px 6px;font-weight:600;font-size:14px}
 
 /* Günlük deste */
@@ -1237,7 +1237,7 @@ async function flyCard(p,c){
   const D=top.getBoundingClientRect(),sc=D.width/w,fx=D.left+D.width/2-(x+w/2),fy=D.top+D.height/2-(y+h/2);
   const open=!(c.t==='n'&&p.blind),ms=S.phase==='deal'?600:900;
   const g=document.createElement('div');g.className='flyc';g.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;--w:${w}px`;
-  g.innerHTML=`<div class="flin"><div class="flb"><span>7</span></div><div class="flf">${open?cardHTML(c):''}</div></div>`;
+  g.innerHTML=`<div class="flin"><div class="flb"></div><div class="flf">${open?cardHTML(c):''}</div></div>`;
   document.body.appendChild(g);
   const move=g.animate([
     {transform:`translate(${fx}px,${fy}px) scale(${sc})`},
@@ -1761,7 +1761,7 @@ function homeHTML(){
     <div style="display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between"><span class="eyebrow">${g?'Yeni oyun':'Hızlı başla'}</span><span class="muted" style="font-size:13px">2–8 oyuncu, istersen botlarla</span></div><div class="modes">${modes}</div></div>
     ${daily}
     <button class="btn ghost" data-a="online">Online oyna</button>
-    <div class="qts">${tile('rules','Kurallar','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>','#f5c451')}${tile('profile','İstatistik','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','#5fe0b1')}${tile('shop','Mağaza','<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6"/>','#ff8fc7')}</div>
+    <div class="qts">${tile('rules','Kurallar','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>','#f5c451')}<!-- İstatistik sayfası şimdilik kapalı -->${tile('shop','Mağaza','<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6"/>','#ff8fc7')}</div>
     ${webServed()&&!standalone()?`<button class="linkbtn" data-a="install" style="align-self:center;color:var(--gold)">${installEvt?'Uygulamayı yükle':'Ana ekrana ekle'} · internetsiz oyna</button>`:''}</div>`;
 }
 
@@ -1902,7 +1902,7 @@ function tableHTML(mi,rivals,label,forced,tense){
       <div class="lcards" style="--n:${h.n}">${h.html||'<span class="empty">Henüz kartın yok</span>'}</div>${avHTML(me)}</div>`}
   return `<div class="tbl ${tense?'tense':''}"><div class="rim"></div><div class="felt"></div><div class="tin">
     ${rivals.map((i,k)=>seatHTML(i,slots[k])).join('')}
-    <div class="tcenter" aria-live="polite"><div class="trow"><div class="deck ${ready?'ready':''}" id="deck" role="img" aria-label="Destede ${S.deck.length} kart"><div class="dk"><span>7</span></div><div class="dk"><span>7</span></div><div class="dk top"><span>7</span></div></div>${S.lastCard?cardBtn(S.lastCard,'sm'):''}</div>
+    <div class="tcenter" aria-live="polite"><div class="trow"><div class="deck ${ready?'ready':''}" id="deck" role="img" aria-label="Destede ${S.deck.length} kart"><div class="dk"></div><div class="dk"></div><div class="dk top"></div></div>${S.lastCard?cardBtn(S.lastCard,'sm'):''}</div>
       ${label?`<span class="tlabel ${tense?'tense':forced?'forced':''}">${label}</span>`:''}</div>
     ${mine}</div></div>`;
 }
@@ -1941,7 +1941,7 @@ function gameHTML(){
       const h=handHTML(me),w=h.n<=8?42:34;
       table=`<section class="focus ${forced?'forced':''} ${tense?'tense':''} ${me.fx}" data-lane="${mi}" aria-live="polite" aria-label="${esc(laneState(mi).desc)}">
       ${head}
-      <div class="tmid pyer"><div class="dwrap"><div class="deck big ${ready?'ready':''}" id="deck" role="img" aria-label="Destede ${S.deck.length} kart"><div class="dk"><span>7</span></div><div class="dk"><span>7</span></div><div class="dk top"><span>7</span></div></div><span class="dcount">${S.deck.length} kart</span></div>
+      <div class="tmid pyer"><div class="dwrap"><div class="deck big ${ready?'ready':''}" id="deck" role="img" aria-label="Destede ${S.deck.length} kart"><div class="dk"></div><div class="dk"></div><div class="dk top"></div></div><span class="dcount">${S.deck.length} kart</span></div>
         <div class="lcards pcards" style="--n:${h.n};--w:${w}px">${h.html||'<span class="empty">Kartlar buraya iner</span>'}</div></div>
       ${tags?`<div class="xtags">${tags}</div>`:''}${team}${gauge}</section>`;
     }
@@ -2042,7 +2042,7 @@ function shopHTML(){
   const looks=LOOKS.map(t=>{const on=look()===t.id;
     return `<button class="theme ${on?'on':''}" data-a="look" data-v="${t.id}" aria-pressed="${on}"><span class="lookprev ${t.id}" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${t.name}</b><small>${on?'Kullanımda':t.d}</small></span></button>`}).join('');
   return `<div class="screen"><div class="row"><button class="iconbtn" data-a="home" aria-label="Geri">${ico.back}</button><h1 class="h1" style="font-size:26px">Mağaza</h1></div>
-    <div class="unlock"><div class="row" style="justify-content:space-between"><span class="h1" style="font-size:22px">Her şey açık</span><span class="tag">Ücretsiz</span></div><p>8 oyunculu masa, istatistikler ve tüm kart desenleri ücretsiz. Kart desenleri seçtiğin anda masaya uygulanır.</p></div>
+    <div class="unlock"><div class="row" style="justify-content:space-between"><span class="h1" style="font-size:22px">Her şey açık</span><span class="tag">Ücretsiz</span></div><p>8 oyunculu masa ve tüm kart desenleri ücretsiz. Kart desenleri seçtiğin anda masaya uygulanır.</p></div>
     <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Tema</span><div class="themes">${looks}</div></div>
     <div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Kart desenleri</span><div class="themes">${themes}</div></div>
     ${look()==='cuha'?'':`<div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Masa zemini</span><div class="themes">${bgs}</div></div>`}
@@ -2083,7 +2083,7 @@ function onAction(a,d){
     case 'resume':if(S.saved)resumeGame(S.saved);break;
     case 'rules':showRules();break;
     case 'shop':S.screen='shop';render();break;
-    case 'profile':S.screen='profile';render();break;
+    // İstatistik sayfası şimdilik kapalı: case 'profile':S.screen='profile';render();break;
     case 'install':installApp();break;
     case 'profreset':sheet(`<h2 class="h1">İstatistikler sıfırlansın mı?</h2><p>Tüm oyuncuların istatistikleri ve başarımları silinir. Bu geri alınamaz.</p><div class="grid2"><button class="btn ghost" id="pNo">Vazgeç</button><button class="btn hit" id="pYes">Sıfırla</button></div>`);
       $('pNo').onclick=closeLayer;$('pYes').onclick=()=>{S.profile={players:{}};saveProfile();closeLayer();render()};break;
