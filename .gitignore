@@ -1,4 +1,5 @@
 # Web sitesine (GitHub Pages) yalnızca oyunun web dosyaları gider.
 ios/
+android/
 .claude/
 .DS_Store

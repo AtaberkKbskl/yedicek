@@ -1250,14 +1250,16 @@ async function joinRoom(code,name){
   try{localStorage.setItem('yedicek-name',name||'')}catch(e){}
   try{await loadPeer()}catch(e){toast('Online oyun için internet gerekli');return}
   const peer=new window.Peer();
+  // İki ağ doğrudan bağlanamazsa PeerJS hata vermeden bekler; süre dolunca oyuncuya söyle
+  const late=setTimeout(()=>{try{peer.destroy()}catch(e){}toast('Odaya bağlanılamadı. Aynı Wi-Fi ağında tekrar deneyin')},15000);
   peer.on('open',id=>{
     NET.myId=id;
     const conn=peer.connect(roomId(code),{metadata:{name:name||'Misafir'},reliable:true});
-    conn.on('open',()=>{NET.role='guest';NET.peer=peer;NET.host=conn;NET.code=code;NET.lobby=null;S.screen='guest';closeLayer();render()});
+    conn.on('open',()=>{clearTimeout(late);NET.role='guest';NET.peer=peer;NET.host=conn;NET.code=code;NET.lobby=null;S.screen='guest';closeLayer();render()});
     conn.on('data',onHostMsg);
     conn.on('close',()=>{if(NET.role==='guest'){toast('Ev sahibiyle bağlantı koptu');leaveRoom()}});
   });
-  peer.on('error',e=>toast(e&&e.type==='peer-unavailable'?'Bu kodla açık oda yok':'Bağlantı hatası, tekrar dene'));
+  peer.on('error',e=>{clearTimeout(late);toast(e&&e.type==='peer-unavailable'?'Bu kodla açık oda yok':'Bağlantı hatası, tekrar dene')});
 }
 function onHostMsg(m){
   if(!m||typeof m!=='object')return;
