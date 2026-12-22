@@ -422,6 +422,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .opt .grow{display:flex;flex-direction:column;flex:1;min-width:0}
 .opt .grow small{font-size:13px;font-weight:400;color:var(--muted)}
 .opt .pts{font-family:var(--display);font-size:18px;font-weight:400}
+.opt{flex-wrap:wrap}
+/* Seçim sayfasında her adayın eli açık durur; başlık sabit kalır, uzun liste kendi içinde kayar */
+.ohand{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:4px}
+.ohand .empty{font-size:13px;font-weight:400;color:var(--muted)}
+.sheet.pick{overflow:hidden}
+.sheet.pick>*{flex:none}
+.sheet.pick>.opts{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:8px}
+.opts .opt{flex:none}
 .menu-item{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--seat);border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:600;text-align:left}
 .menu-item.danger{color:#ff8f9b}
 
@@ -665,7 +673,8 @@ button.pack{width:100%;text-align:left}
 /* Patlayan kart temadan bağımsız kırmızı kalır */
 .card.num.dup{background:var(--bust);color:#fff}
 .card.num.dup>.nf{display:none}
-.card.num.dup .big{color:#fff;text-shadow:none}
+.card.num.dup .big{color:#fff;text-shadow:none;background:none}
+.cfull.num.dup .cf-num{background:none}
 
 /* Masa zeminleri: html[data-bg] paleti (--felt, --seat, --line...) ve sabit desen katmanı (--bgpat) belirler.
    Aynı [data-bg] seçicileri mağazadaki küçük önizlemeyi de boyar. */
@@ -689,6 +698,17 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 [data-bg=kristal]{--felt:#0e1a22;--felt-2:#192b37;--seat:#15252f;--line:#2d4a5a;--muted:#a6c0cc;--label:#8aa7b4;--faint:#67838f;
   --bgpat:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.06) 47%,transparent 56%),conic-gradient(from 200deg at 76% 78%,rgba(120,220,255,.09) 0 60deg,transparent 60deg 150deg,rgba(0,0,0,.22) 150deg 210deg,transparent 210deg),conic-gradient(from 15deg at 28% 32%,rgba(140,230,255,.08) 0 70deg,rgba(0,0,0,.22) 70deg 140deg,rgba(255,255,255,.04) 140deg 200deg,rgba(0,0,0,.12) 200deg 280deg,rgba(120,220,255,.1) 280deg)}
 
+/* Beyaz zemin: aydınlık masa; koyu zemine göre yazılmış yarı saydam beyaz yüzeyler burada koyulaştırılır */
+[data-bg=beyaz]{--felt:#f3f1ec;--felt-2:#ffffff;--seat:#ffffff;--line:#dcd6e6;--ink:#1f1933;--muted:#5d5579;--label:#6f6790;--faint:#968fb0;
+  --mint:#16a072;
+  --bgpat:radial-gradient(120% 50% at 50% -10%,rgba(127,105,220,.12),transparent 62%),radial-gradient(70% 40% at 100% 100%,rgba(255,93,115,.07),transparent 70%)}
+[data-bg=beyaz] .home .blob{display:none}
+[data-bg=beyaz] :is(.dk,.flb){--felt-2:#2b2150}
+/* Beyaz zeminde açık renkli durum yazıları (Durdu, Donduruldu, Patladı...) koyulaştırılır */
+[data-bg=beyaz] :is(.lpts,.sinfo) :is(.stayed,.flip7),[data-bg=beyaz] .pwho .pst{color:#9a6b05}
+[data-bg=beyaz] :is(.lpts,.sinfo) .frozen,[data-bg=beyaz] :is(.pill.frozen,.pill.net){color:#1c76a6}
+[data-bg=beyaz] :is(.lpts,.sinfo) .bust{color:#d22f42}
+
 /* Yeşil çuha teması: html[data-look=cuha] paleti ve yazı tiplerini değiştirir, masa zemini seçiminin önüne geçer.
    Masa düzeni (.tbl, .seat) temadan bağımsız sınıflardır; online misafir ev sahibinin düzenini kendi paletiyle görür. */
 :root[data-look=cuha]{--felt:#0f1c17;--felt-2:#1a3328;--seat:#172a21;--line:#2d4a3c;--ink:#f4eedf;--muted:#c9d4cc;--label:#a9bbaf;--faint:#80978a;
@@ -711,7 +731,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .tbl .felt{inset:11px;background:radial-gradient(ellipse at 50% 45%,#2e7a5b 0%,#1b4d39 60%,#123427 100%);box-shadow:inset 0 0 0 1.5px rgba(224,184,90,.45),inset 0 12px 34px rgba(0,0,0,.4);transition:box-shadow .3s}
 .tbl .felt::after{content:'';position:absolute;inset:22% 20% 28%;border-radius:50%;border:1.5px dashed rgba(224,184,90,.16)}
 .tbl.tense .felt{box-shadow:inset 0 0 0 2px var(--bust),inset 0 0 50px rgba(232,101,74,.4)}
-.tin{position:absolute;inset:11px}
+.tin{position:absolute;inset:11px;container-type:size}
 .seat{--w:22px;position:absolute;width:32%;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 6px;padding:5px 6px 6px 0;border-radius:12px;transition:background .25s,box-shadow .25s}
 .seat .av{width:30px;height:30px;font-size:13px;margin-left:-19px;box-shadow:0 0 0 3px #3e2415,0 3px 8px rgba(0,0,0,.4)}
 .seat .lcards{grid-column:1/-1}
@@ -748,8 +768,16 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .seat .card.sm.mod .big,.seat .card.sm.act .big,.mseat .card.sm.mod .big,.mseat .card.sm.act .big{font-size:calc(var(--w)*.34)}
 .seat .card.back .big,.mseat .card.back .big{font-size:calc(var(--w)*.3)}
 .seat .card.new,.mseat .card.new{animation:land .6s ease-out}
+/* --w px'e çevrilip miras alınsın: kartın içindeki yazılar da keçeye göre hesaplanan aynı genişliği kullanır */
+@property --w{syntax:'<length>';inherits:true;initial-value:34px}
+/* Koltuk genişliği ve kart boyutu keçeye göre: kartlar bindirilmeden satırlara dizilir (--c sütun, --r satır; bkz. seatFit) */
+.seat.fit{width:calc(var(--sw)*1%)}
+.seat.fit .lcards{--w:max(18px,min(var(--wm),(var(--sw)*1cqw - 9px - (var(--c) - 1)*3px)/var(--c),(var(--sh)*1cqh - 46px - (var(--r) - 1)*3px)/var(--r)/1.36));flex-wrap:wrap;gap:3px;height:auto;min-height:calc(var(--w)*1.36)}
+.seat.fit .lcards>*+*{margin-left:0}
+.tbl.roomy .mseat{--w:44px}
+.tbl.roomy .sinfo .nm{font-size:14px}
 .seat .empty,.mseat .empty{font-size:11px;color:rgba(244,238,223,.55)}
-.tcenter{position:absolute;left:50%;top:29%;translate:-50% 0;width:34%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tcenter{position:absolute;left:50%;top:var(--dk,29%);translate:-50% 0;width:34%;display:flex;flex-direction:column;align-items:center;gap:10px}
 .tcenter .trow{display:flex;align-items:center;gap:12px}
 .tbl .deck{width:52px;height:72px;margin:0}
 .tlabel{font-size:12px;font-weight:700;text-align:center;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.32);color:#f4eedf;text-wrap:balance}
@@ -763,7 +791,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .mrow .gauge{flex:0 1 auto;max-width:58%;padding:6px 10px;gap:8px}
 .mrow .gauge svg{width:64px;height:36px}
 .mrow .gauge .tx{font-size:11px;line-height:1.25}.mrow .gauge .tx b{font-size:12px}
-@media (max-height:700px){.tbl{min-height:360px}.mseat{--w:32px}}
+@media (max-height:700px){.tbl{min-height:360px}.mseat,.tbl.roomy .mseat{--w:32px}
+  /* 7 kişi + kısa ekran: ikinci satıra yer yok, kartlar tek sırada biner */
+  .tbl.tight .seat.fit .lcards{--w:22px;flex-wrap:nowrap;gap:0}
+  .tbl.tight .seat.fit .lcards>*+*{margin-left:min(4px,calc((100% - var(--n)*var(--w))/(var(--n) - 1)))}}
 
 /* Mağaza: tema önizlemesi (şeritler ya da yukarıdan masa) */
 .lookprev{position:relative;height:58px;border-radius:10px;overflow:hidden;box-sizing:border-box;padding:7px;display:flex;flex-direction:column;justify-content:center;gap:4px}
@@ -879,7 +910,10 @@ const STATUS={active:'Oynuyor',stayed:'Durdu',frozen:'Donduruldu',bust:'Patladı
 // d: kart deseni, bg: aynı adlı masa zemini
 const THEMES=[{id:'klasik',name:'Modern',d:'Gölgeli şerit',bg:'Mor ışık, ince şerit'},{id:'neon',name:'Neon gece',d:'Parlayan ızgara',bg:'Synthwave ızgarası'},{id:'cini',name:'Çini',d:'İznik yıldızı',bg:'Kobalt karo'},{id:'kahve',name:'Kahvehane',d:'Eski kâğıt',bg:'Lamba ışığı, karo'},
   {id:'bauhaus',name:'Bauhaus',d:'Geometrik şekiller',bg:'Büyük şekiller'},{id:'kilim',name:'Kilim',d:'Dokuma motif',bg:'Zikzak dokuma'},{id:'retro',name:'Retro',d:'70ler şeridi',bg:'Güneş ışını, şerit'},{id:'kristal',name:'Kristal',d:'Kesme taş',bg:'Kesme yüzeyler'}];
-const bgTheme=()=>THEMES.some(t=>t.id===S.settings.bg)?S.settings.bg:numTheme();
+// Kart desenine bağlı olmayan ek masa zeminleri
+const BG_EXTRA=[{id:'beyaz',name:'Beyaz',bg:'Aydınlık masa'}];
+const BG_IDS=[...THEMES,...BG_EXTRA].map(t=>t.id);
+const bgTheme=()=>BG_IDS.includes(S.settings.bg)?S.settings.bg:numTheme();
 // Uygulama teması: mor (rakipler alt alta şeritte) ya da yeşil çuha (herkes masanın etrafında oturur)
 const LOOKS=[{id:'mor',name:'Mor',d:'Rakipler alt alta şeritte'},{id:'cuha',name:'Yeşil çuha',d:'Herkes masanın etrafında'}];
 const look=()=>S.settings.look==='cuha'?'cuha':'mor';
@@ -989,29 +1023,25 @@ function standings(){
 }
 
 /* ---------- Deste ---------- */
-// 7-8 oyuncuda deste çabuk bittiği için iki deste karıştırılır (S.decks)
+// Kaç kişi olursa olsun oyun tek desteyle oynanır; deste bitince yeni karışık bir deste başlar (newDeck)
 function buildDeck(){
   const d=[];
-  for(let k=0;k<(S.decks||1);k++){
-    d.push(mk({t:'n',v:0}));
-    for(let n=1;n<=12;n++)for(let i=0;i<n;i++)d.push(mk({t:'n',v:n}));
-    [2,4,6,8,10].forEach(v=>d.push(mk({t:'m',k:'add',v})));
-    d.push(mk({t:'m',k:'x2'}));
-    ['freeze','flip3','sc'].forEach(k=>{for(let i=0;i<3;i++)d.push(mk({t:'a',k}))});
-    if(S.chaos)CHAOS.forEach(k=>{for(let i=0;i<2;i++)d.push(mk({t:'a',k}))});
-    if(S.night)NIGHT.forEach(k=>{for(let i=0;i<(k==='joker'?1:2);i++)d.push(mk({t:'a',k}))});
-  }
+  d.push(mk({t:'n',v:0}));
+  for(let n=1;n<=12;n++)for(let i=0;i<n;i++)d.push(mk({t:'n',v:n}));
+  [2,4,6,8,10].forEach(v=>d.push(mk({t:'m',k:'add',v})));
+  d.push(mk({t:'m',k:'x2'}));
+  ['freeze','flip3','sc'].forEach(k=>{for(let i=0;i<3;i++)d.push(mk({t:'a',k}))});
+  if(S.chaos)CHAOS.forEach(k=>{for(let i=0;i<2;i++)d.push(mk({t:'a',k}))});
+  if(S.night)NIGHT.forEach(k=>{for(let i=0;i<(k==='joker'?1:2);i++)d.push(mk({t:'a',k}))});
   return shuffle(d);
 }
-const decksFor=n=>n>=7?2:1;
+// Biten destenin yerine 94 kartlık tam deste gelir; ıskarta ve masadaki kartlar yeni desteyi etkilemez
+function newDeck(){S.deck=buildDeck();S.discard=[];toast('Deste bitti, yeni deste karıştırıldı')}
 function draw(){
-  if(!S.deck.length){
-    // Ayna kopyaları desteye geri dönmez
-    const pile=S.discard.filter(c=>!c.copy);S.discard=[];
-    if(pile.length){S.deck=shuffle(pile);toast('Deste bitti, ıskarta karıştırıldı')}
-    else S.deck=buildDeck();
-  }
+  if(!S.deck.length)newDeck();
   const c=S.deck.pop();S.lastDrawn=c;
+  // Son kart çekilir çekilmez yenilenir ki patlama riski yeni desteye göre görünsün
+  if(!S.deck.length)newDeck();
   if(!(c.t==='a'&&c.k==='mirror'))S.lastCard=c;
   return c;
 }
@@ -1263,12 +1293,20 @@ function leaveRoom(){
 async function flyCard(p,c){
   const lane=document.querySelector(`#app [data-lane="${S.players.indexOf(p)}"] .lcards`),top=document.querySelector('#deck .dk.top');
   if(!lane||!top||!document.body.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const w=parseFloat(getComputedStyle(lane).getPropertyValue('--w'))||34,h=w*1.36;
+  // --w bir hesap (calc/min) olabilir: gerçek genişlik geçici bir öğeyle ölçülür
+  const pr0=document.createElement('i');pr0.style.cssText='position:absolute;visibility:hidden;width:var(--w)';lane.appendChild(pr0);
+  const w=pr0.getBoundingClientRect().width||34,h=w*1.36;pr0.remove();
   const L=lane.getBoundingClientRect(),last=lane.lastElementChild&&lane.lastElementChild.classList.contains('cbtn')?lane.lastElementChild.getBoundingClientRect():null;
   let x=Math.max(L.left,Math.min(last?last.right+4:L.left,L.right-w)),y=L.top+(L.height-h)/2;
   // Oyuncu panelindeki yer kartları satır satır dizer: kart sıradaki boşluğa (gerekirse alt satıra) iner
   if(lane.classList.contains('pcards')){const cs=getComputedStyle(lane),pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0,pr=parseFloat(cs.paddingRight)||0;
     if(!last){x=L.left+pl;y=L.top+pt}else if(last.right+6+w<=L.right-pr+1){x=last.right+6;y=last.top}else{x=L.left+pl;y=last.bottom+6}}
+  // Çuha koltuğunda satır doluysa kart yeni satıra iner; sağdaki koltuklarda kartlar sağa yaslıdır
+  const seat=lane.closest('.seat.fit');
+  if(seat){const R=seat.classList.contains('R'),T=seat.classList.contains('T');
+    const row=last?[...lane.children].filter(e=>Math.abs(e.getBoundingClientRect().top-last.top)<2).length:0,wrap=row&&getComputedStyle(lane).flexWrap==='wrap'&&(row+1)*(w+3)-3>L.width+1;
+    y=!last?L.top:wrap?last.bottom+3:last.top;
+    x=R?L.right-w:last&&!wrap?Math.min(last.right+3,L.right-w):T?L.left+(L.width-w)/2:L.left}
   const D=top.getBoundingClientRect(),sc=D.width/w,fx=D.left+D.width/2-(x+w/2),fy=D.top+D.height/2-(y+h/2);
   const open=!(c.t==='n'&&p.blind),ms=S.phase==='deal'?600:900;
   const g=document.createElement('div');g.className='flyc';g.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;--w:${w}px`;
@@ -1683,7 +1721,7 @@ function startGame(names,target,bots=[],remotes=[]){
   S.teams=S.settings.mode==='team'&&teamsOk(names.length);
   S.players=names.map((n,i)=>newPlayer(n,AV[i%AV.length],0,null,bots[i]||null,S.teams?i%(names.length/2):-1));
   S.players.forEach((p,i)=>p.remote=remotes[i]||null);
-  S.history=[S.players.map(()=>0)];S.decks=decksFor(names.length);S.overtime=false;S.target=target;S.chaos=false;/* Kaos şimdilik kapalı: !!S.settings.chaos */S.night=false;/* Gece Yarısı şimdilik kapalı: !!S.settings.night */S.deck=buildDeck();S.discard=[];S.done=0;
+  S.history=[S.players.map(()=>0)];S.overtime=false;S.target=target;S.chaos=false;/* Kaos şimdilik kapalı: !!S.settings.chaos */S.night=false;/* Gece Yarısı şimdilik kapalı: !!S.settings.night */S.deck=buildDeck();S.discard=[];S.done=0;
   S.dealer=Math.floor(Math.random()*names.length);
   S.saved=snapshotGame();persist();playRound();
 }
@@ -1693,7 +1731,7 @@ function startDaily(){
   let nm='';try{nm=localStorage.getItem('yedicek-name')||''}catch(e){}
   S.daily={key:k,s:seedOf(k),log:[]};S.blitz=false;S.teams=false;
   S.players=[newPlayer(nm||'Sen',AV[0])];S.players[0].remote=null;
-  S.history=[[0]];S.decks=1;S.overtime=false;S.target=0;S.chaos=false;S.night=false;S.deck=buildDeck();S.discard=[];S.done=0;S.dealer=0;
+  S.history=[[0]];S.overtime=false;S.target=0;S.chaos=false;S.night=false;S.deck=buildDeck();S.discard=[];S.done=0;S.dealer=0;
   S.saved=snapshotGame();persist();playRound();
 }
 const cardIds=cs=>cs.filter(Boolean).map(c=>c.id);
@@ -1701,7 +1739,7 @@ function resumeGame(g){
   S.daily=g.daily||null;S.blitz=!!g.blitz;
   S.teams=!!g.teams;
   S.players=g.players.map((x,i)=>newPlayer(x.name,x.color||AV[i%AV.length],x.total,x.stats,x.bot||null,S.teams?x.team:-1));
-  S.history=g.history&&g.history.length?g.history:[S.players.map(()=>0)];S.decks=decksFor(S.players.length);S.overtime=false;
+  S.history=g.history&&g.history.length?g.history:[S.players.map(()=>0)];S.overtime=false;
   S.target=g.target;S.dealer=g.dealer;S.done=g.done;S.chaos=!!g.chaos;S.night=!!g.night;
   const L=g.live;
   if(!L){
@@ -1900,10 +1938,12 @@ function meIdx(){
   return hum(S.me)?S.me:Math.max(0,P.findIndex(p=>!p.bot));
 }
 // Bir oyuncunun eli: sayılar, bonuslar ve tutulan aksiyonlar ele geldiği sırayla; patlatan kart, bekleyenler ve kapalı kart en sonda
-function handHTML(p){
+// (draw: kartı çizen işlev; seçim sayfası düğme içinde olduğu için düz kart ister)
+function handHTML(p,draw=cardBtn){
   const list=[...p.nums,...p.mods,...KEEP.map(k=>p[k]).filter(Boolean),...(p.dup?[p.dup]:[])].sort((a,b)=>(a.at||0)-(b.at||0));
   const n=list.length+p.pending.length+(p.hidden?1:0);
-  return {n,html:list.map(c=>cardBtn(c,'sm'+(c===p.dup?' dup':''))).join('')+p.pending.map(c=>cardBtn(c,'sm pending')).join('')
+  const twin=p.dup&&p.dup.t==='n'?p.nums.find(x=>x.v===p.dup.v):null;
+  return {n,html:list.map(c=>draw(c,'sm'+(c===p.dup||c===twin?' dup':''))).join('')+p.pending.map(c=>draw(c,'sm pending')).join('')
     +(p.hidden?'<div class="card sm back" role="img" aria-label="Kapalı kart, tur sonunda açılır"><span class="big">?</span></div>':'')};
 }
 // Şerit ve koltuk için ortak durum: el, sıra, zorunlu çekiş, ekran okuyucu açıklaması
@@ -1923,16 +1963,33 @@ function laneHTML(i,mine){
     ${mine?'':`<div class="lpts"><b>+${score(p)}</b><small class="${st}">${st==='turn'?'Sırada':STATUS[p.status]}</small></div>`}</div>`;
 }
 // Yeşil çuha masası: koltuk yerleri [sol, üst, sağ] sayısına göre; y değerleri keçe yüksekliğinin yüzdesi, sol sütun aşağıdan yukarı dolar
-const SEATS={1:[0,1,0],2:[1,0,1],3:[1,1,1],4:[1,2,1],5:[2,1,2],6:[2,2,2],7:[3,1,3]};
+// Her rakip sayısının kendi düzeni var: az kişide koltuk ve kartlar büyür. w: koltuk genişliği, h: koltuğa düşen yükseklik
+// (ikisi de keçenin yüzdesi), max: en büyük kart (px), dk: destenin üstten yeri
+const SEATS={
+  1:{T:{x:[50],w:62,h:34},max:44,dk:40},
+  2:{L:{y:[20],w:33,h:54},max:42,dk:29},
+  3:{T:{x:[50],w:44,h:28},L:{y:[31],w:33,h:44},max:40,dk:36},
+  4:{T:{x:[29,71],w:37,h:34},L:{y:[38],w:33,h:38},max:40,dk:38},
+  5:{T:{x:[50],w:35,h:29},L:{y:[49,21],w:33,h:28},max:38,dk:35},
+  6:{T:{x:[30,70],w:36,h:26},L:{y:[53,27],w:33,h:26},max:36,dk:35},
+  7:{T:{x:[50],w:32,h:0},L:{y:[58,38,18],w:32,h:0},max:22,dk:29}};
 function seatSlots(r){
-  const [l,t,rt]=SEATS[r]||SEATS[7],ys=n=>n===1?[36]:n===2?[50,24]:[58,38,18];
-  return [...ys(l).map(y=>({side:'L',pos:`top:${y}%`})),...(t===1?[50]:t===2?[30,70]:[]).map(x=>({side:'T',pos:`left:${x}%`})),...ys(rt).reverse().map(y=>({side:'R',pos:`top:${y}%`}))];
+  const o=SEATS[r]||SEATS[7],t=o.T,l=o.L,mk=(side,pos,z)=>({side,pos:pos+`;--sw:${z.w};--sh:${z.h}`,w:z.w,h:z.h,max:o.max});
+  return [...(l?l.y.map(y=>mk('L',`top:${y}%`,l)):[]),...(t?t.x.map(x=>mk('T',`left:${x}%`,t)):[]),...(l?[...l.y].reverse().map(y=>mk('R',`top:${y}%`,l)):[])];
+}
+// Koltuktaki el: kartlar üst üste binmeden en büyük duracak sütun sayısı (dar telefondaki keçe, 320×460, esas alınır).
+// Asıl kart boyutunu CSS keçenin o anki ölçüsünden hesaplar. 8 kişilik masada (h:0) yer olmadığından kartlar tek sırada biner.
+function seatFit(n,z){
+  if(!z.h)return '';
+  let best=[3,1,0];
+  for(let c=3;c<=7;c++){const rows=Math.max(1,Math.ceil(n/c)),w=Math.min(z.max,(z.w*3.2-9-(c-1)*3)/c,(z.h*4.6-46-(rows-1)*3)/rows/1.36);if(w>best[2]+.5)best=[c,rows,w]}
+  return `--c:${best[0]};--r:${best[1]};--wm:${z.max}px;`;
 }
 function seatHTML(i,slot){
   const {p,h,st,desc,cls,me}=laneState(i);
-  return `<div class="seat ${slot.side} ${cls}" style="${slot.pos}" data-lane="${i}" role="group" aria-label="${esc(desc)}">${avHTML(p)}
+  return `<div class="seat ${slot.side} ${slot.h?'fit':''} ${cls}" style="${slot.pos}" data-lane="${i}" role="group" aria-label="${esc(desc)}">${avHTML(p)}
     <div class="sinfo"><span class="nm" ${me}>${esc(p.name)}${i===S.dealer?'<span class="dealer" aria-hidden="true">D</span>':''}</span><span class="sp"><b>+${score(p)}</b><small class="${st}">${st==='turn'?'Sırada':STATUS[p.status]}</small></span></div>
-    <div class="lcards" style="--n:${h.n}">${h.html||'<span class="empty">Kart yok</span>'}</div></div>`;
+    <div class="lcards" style="${seatFit(h.n,slot)}--n:${h.n}">${h.html||'<span class="empty">Kart yok</span>'}</div></div>`;
 }
 function tableHTML(mi,rivals,label,forced,tense){
   const slots=seatSlots(rivals.length),me=S.players[mi],ready=S.phase==='turns'&&!S.busy&&S.current===mi&&me&&me.status==='active';
@@ -1941,7 +1998,7 @@ function tableHTML(mi,rivals,label,forced,tense){
     mine=`<div class="mseat ${cls}" data-lane="${mi}" role="group" aria-label="${esc(desc)}">
       <div class="pips" aria-label="${me.nums.length} / 7 farklı sayı">${[...Array(7)].map((_,k)=>`<i class="${k<me.nums.length?'on':''}"></i>`).join('')}<span>${me.nums.length} / 7</span></div>
       <div class="lcards" style="--n:${h.n}">${h.html||'<span class="empty">Henüz kartın yok</span>'}</div>${avHTML(me)}</div>`}
-  return `<div class="tbl ${tense?'tense':''}"><div class="rim"></div><div class="felt"></div><div class="tin">
+  return `<div class="tbl ${tense?'tense':''} ${rivals.length<5?'roomy':rivals.length===6?'tight':''}" style="--dk:${(SEATS[rivals.length]||SEATS[7]).dk}%"><div class="rim"></div><div class="felt"></div><div class="tin">
     ${rivals.map((i,k)=>seatHTML(i,slots[k])).join('')}
     <div class="tcenter" aria-live="polite"><div class="trow"><div class="deck ${ready?'ready':''}" id="deck" role="img" aria-label="Destede ${S.deck.length} kart"><div class="dk"></div><div class="dk"></div><div class="dk top"></div></div>${S.lastCard?cardBtn(S.lastCard,'sm'):''}</div>
       ${label?`<span class="tlabel ${tense?'tense':forced?'forced':''}">${label}</span>`:''}</div>
@@ -1993,10 +2050,10 @@ function gameHTML(){
   // "Sıra: isim" satırı ve sıra değişimindeki "SIRA · isim" penceresi kaldırıldı; sırası gelenin adı paneldeki başlıkta büyük yazar
   const turnLine='',pop='';
   const tlabel=label||(f&&S.phase==='turns'?esc(f.name):'');
-  return `<div class="screen${cuha?' tgame':''}" style="gap:14px;padding-bottom:0"><div class="top"><span class="h1" style="font-size:18px">Tur ${S.round}</span>${chips}<span class="chip">Deste ${S.deck.length}</span>${S.decks>1?'<span class="chip">2 deste</span>':''}${S.chaos?'<span class="chip">Kaos</span>':''}${S.night?'<span class="chip">Gece</span>':''}${S.dir<0?'<span class="chip">Sıra ters</span>':''}${S.blitz?'<span class="chip" style="color:var(--coral)">Blitz</span>':''}${S.teams?standings().map(u=>`<span class="chip tchip" style="color:${u.color}">${TEAMS[u.team]} ${u.total}</span>`).join(''):''}
+  return `<div class="screen${cuha?' tgame':''}" style="gap:14px;padding-bottom:0"><div class="top"><span class="h1" style="font-size:18px">Tur ${S.round}</span>${chips}<span class="chip">Deste ${S.deck.length}</span>${S.chaos?'<span class="chip">Kaos</span>':''}${S.night?'<span class="chip">Gece</span>':''}${S.dir<0?'<span class="chip">Sıra ters</span>':''}${S.blitz?'<span class="chip" style="color:var(--coral)">Blitz</span>':''}${S.teams?standings().map(u=>`<span class="chip tchip" style="color:${u.color}">${TEAMS[u.team]} ${u.total}</span>`).join(''):''}
     <button class="iconbtn" data-a="menu" aria-label="Menü" style="margin-left:auto">${ico.menu}</button></div>
     ${cuha?tableHTML(mi,rivals,tlabel,forced,tense):rivals.length?`<div class="lanes ${rivals.length>3?'sm':''}">${rivals.map(i=>laneHTML(i)).join('')}</div>`:''}${table}
-    <div class="dock" style="margin-top:auto">${turnLine}${timer}<div class="grid2" data-who="${ownerId(S.players[S.current])}"><button class="btn hit" data-a="hit" ${can?'':'disabled'}>Kart çek</button><button class="btn stay" data-a="stay" ${can?'':'disabled'}>${can?`Dur, ${score(f)} al`:'Dur'}</button></div>${S.blitz?'<div class="tap">Süre bitince kart çekilir · 2 saniyede karar verirsen +2</div>':'<div class="kbd">Boşluk: kart çek · S: dur</div>'}</div>${pop}</div>`;
+    <div class="dock" style="margin-top:auto">${turnLine}${timer}<div class="grid2" data-who="${ownerId(S.players[S.current])}"><button class="btn stay" data-a="stay" ${can?'':'disabled'}>${can?`Dur, ${score(f)} al`:'Dur'}</button><button class="btn hit" data-a="hit" ${can?'':'disabled'}>Kart çek</button></div>${S.blitz?'<div class="tap">Süre bitince kart çekilir · 2 saniyede karar verirsen +2</div>':'<div class="kbd">S: dur · Boşluk: kart çek</div>'}</div>${pop}</div>`;
 }
 
 // Tur tur toplam puan grafiği (takım modunda takım toplamları)
@@ -2086,8 +2143,8 @@ function deckHTML(){
     <button class="btn ${on?'ghost':'gold'}" data-a="theme" data-v="${t.id}" data-pick="1" style="margin-top:auto" ${on?'disabled':''}>${on?'Bu desen kullanımda':'Bu deseni kullan'}</button></div>`;
 }
 function shopHTML(){
-  const bgOn=v=>(THEMES.some(t=>t.id===S.settings.bg)?S.settings.bg:'auto')===v;
-  const bgs=[{id:'auto',name:'Desenle uyumlu',bg:'Kart desenine göre değişir'},...THEMES].map(t=>{const on=bgOn(t.id);
+  const bgOn=v=>(BG_IDS.includes(S.settings.bg)?S.settings.bg:'auto')===v;
+  const bgs=[{id:'auto',name:'Desenle uyumlu',bg:'Kart desenine göre değişir'},...BG_EXTRA,...THEMES].map(t=>{const on=bgOn(t.id);
     return `<button class="theme ${on?'on':''}" data-a="bg" data-v="${t.id}" aria-pressed="${on}"><span class="bgprev" data-bg="${t.id==='auto'?numTheme():t.id}" aria-hidden="true"><i></i><i></i></span><span><b>${t.name}</b><small>${on?'Kullanımda':t.bg}</small></span></button>`}).join('');
   const ch=S.settings.chaos,gy=S.settings.night,tm=S.settings.mode==='team';
   const themes=THEMES.map(t=>{const on=numTheme()===t.id;
@@ -2169,7 +2226,7 @@ function onAction(a,d){
       if(S.settings.theme!==d.v){S.settings.theme=d.v;persist();render();toast(THEMES.find(t=>t.id===d.v).name+' deseni seçildi')}
       break}
     case 'look':S.settings.look=d.v;persist();render();toast(LOOKS.find(t=>t.id===look()).name+' teması seçildi');break;
-    case 'bg':S.settings.bg=d.v;persist();render();toast(d.v==='auto'?'Zemin kart desenine uyacak':THEMES.find(t=>t.id===d.v).name+' zemini seçildi');break;
+    case 'bg':S.settings.bg=d.v;persist();render();toast(d.v==='auto'?'Zemin kart desenine uyacak':[...THEMES,...BG_EXTRA].find(t=>t.id===d.v).name+' zemini seçildi');break;
     case 'night':S.settings.night=!S.settings.night;persist();render();toast(S.settings.night?'Gece Yarısı paketi açık, yeni oyunlarda geçerli':'Gece Yarısı paketi kapandı');break;
     case 'chaos':S.settings.chaos=!S.settings.chaos;persist();render();toast(S.settings.chaos?'Kaos paketi açık, yeni oyunlarda geçerli':'Kaos paketi kapandı');break;
   }
@@ -2218,10 +2275,10 @@ function choose(owner,card,cands,o={}){
     const gain=p=>{const g=p.nums.filter(x=>!held.has(x.v)).sort((a,b)=>b.v-a.v)[0];return g?cardHTML(g,'sm'):''};
     const loss=p=>{const g=p.nums.slice().sort((a,b)=>b.v-a.v)[0];return g?cardHTML(g,'sm'):''};
     const opts=cands.map((p,i)=>{const def=KEEP.filter(k=>p[k]).map(k=>k==='shield'&&ATTACK.includes(card.k)&&!ally(owner,p)&&p!==owner?`Kalkan (${ACT[card.k].name} kartını engeller)`:ACT[k].name);
-      return `<button class="opt" data-i="${i}">${avHTML(p)}<span class="grow"><span>${o.note?esc(o.note(i))+': ':''}${esc(p.name)}${p===owner?' (sen)':ally(owner,p)?' (takım arkadaşın)':''}</span><small>Toplam ${p.total} · ${p.nums.length} / 7 sayı${def.length?' · '+def.join(', '):''}</small></span>${card.k==='steal'?gain(p):card.k==='bomb'?loss(p):`<span class="pts">${score(p)}</span>`}</button>`}).join('')
+      return `<button class="opt" data-i="${i}">${avHTML(p)}<span class="grow"><span>${o.note?esc(o.note(i))+': ':''}${esc(p.name)}${p===owner?' (sen)':ally(owner,p)?' (takım arkadaşın)':''}</span><small>Toplam ${p.total} · ${p.nums.length} / 7 sayı${def.length?' · '+def.join(', '):''}</small></span>${card.k==='steal'?gain(p):card.k==='bomb'?loss(p):`<span class="pts">${score(p)}</span>`}<span class="ohand">${handHTML(p,cardHTML).html||'<span class="empty">Elinde kart yok</span>'}</span></button>`}).join('')
       +(o.skip?`<button class="opt" data-i="-1"><span class="grow"><span>${esc(o.skip)}</span></span></button>`:'');
     layer(`<div class="ov"><div class="shade"></div><div class="hero-card" style="top:calc(8vh + env(safe-area-inset-top,0px))">${cardHTML(card,'lg')}</div>
-      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="chT" data-who="${who}"><div class="grab"></div><div style="display:flex;flex-direction:column;gap:4px"><h2 class="h1" id="chT">${esc(q[0])}</h2><p>${esc(q[1])}</p></div><p class="who-note" hidden>${esc(owner.name)} seçim yapıyor…</p><div style="display:flex;flex-direction:column;gap:8px">${opts}</div></div></div>`);
+      <div class="sheet pick" role="dialog" aria-modal="true" aria-labelledby="chT" data-who="${who}"><div class="grab"></div><div style="display:flex;flex-direction:column;gap:4px"><h2 class="h1" id="chT">${esc(q[0])}</h2><p>${esc(q[1])}</p></div><p class="who-note" hidden>${esc(owner.name)} seçim yapıyor…</p><div class="opts">${opts}</div></div></div>`);
     document.querySelectorAll('#layer .opt').forEach(b=>b.onclick=()=>pickI(+b.dataset.i));
     document.querySelector('#layer .opt').focus();
   });
@@ -2232,7 +2289,7 @@ function showBust(p,c,lost,cards,saved){
     const first=cards.find(x=>x.t==='n'&&x.v===c.v);
     layer(`<div class="full bust" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="in"><div class="glow"></div>
       <span class="eyebrow" style="color:#ffb3bd">${esc(p.name)} · Tur ${S.round}</span>
-      <div class="dupes">${cardHTML(first,'lg d1')}${cardHTML(c,'lg dup d2')}</div>
+      <div class="dupes">${cardHTML(first,'lg dup d1')}${cardHTML(c,'lg dup d2')}</div>
       <div style="text-align:center;display:flex;flex-direction:column;gap:10px"><h1 class="h1" id="bT">Patladı!</h1><p style="margin:0;font-size:17px;color:#ffd6db">İkinci ${c.v} geldi. ${saved?`Sigorta ${saved} puan kurtardı.`:'Bu tur 0 puan.'}</p></div>
       <div class="lostbox"><div class="l"><span>Masada kalan puan</span><b style="text-decoration:line-through">${lost}</b></div><div class="cards">${cards.map(x=>cardHTML(x,'sm')).join('')}</div>${saved?`<div class="l"><span>Sigortadan gelen</span><b>+${saved}</b></div>`:''}<div class="l"><span>Toplam puan</span><b>${p.total}, değişmedi</b></div>${saved?'':`<div class="l" style="border-top:1px solid rgba(255,255,255,.12);padding-top:8px"><span>${S.chaos?'İkinci Şans, Sigorta ya da Geri Dönüşüm':'İkinci Şans'} kartın olsaydı bu tur kurtulabilirdi.</span></div>`}</div>
       <div data-who="${ownerId(p)}" style="width:100%;margin-top:auto"><button class="btn light" id="bGo">Devam et</button></div></div></div>`);
@@ -2319,7 +2376,7 @@ function showSettings(){
 function showRules(){
   const c=(o,x='sm')=>cardBtn(mk(o),x);
   sheet(`<h2 class="h1">Nasıl oynanır?</h2><div class="rules">
-    <p style="margin:0">Hedef puana (varsayılan 200) ilk ulaşan kazanır. Bir tur sonunda birden fazla kişi geçerse en yüksek puan kazanır; en yüksek puanda eşitlik varsa tek lider çıkana kadar uzatma turu oynanır. 7 ya da 8 oyuncuda iki deste karıştırılır. Oyun her hamlede kaydedilir, sayfa kapansa bile kaldığın yerden devam edersin.</p>
+    <p style="margin:0">Hedef puana (varsayılan 200) ilk ulaşan kazanır. Bir tur sonunda birden fazla kişi geçerse en yüksek puan kazanır; en yüksek puanda eşitlik varsa tek lider çıkana kadar uzatma turu oynanır. Oyun tek desteyle oynanır; deste bitince bütün kartlar yeniden karıştırılıp yeni deste başlar. Oyun her hamlede kaydedilir, sayfa kapansa bile kaldığın yerden devam edersin.</p>
     <p style="margin:10px 0 0">Bir karta dokunursan büyük halini ve açıklamasını görürsün.</p>
     <h4>Sayı kartları (79)</h4><div class="cards">${c({t:'n',v:0})}${c({t:'n',v:5})}${c({t:'n',v:12})}</div>
     <ul><li>Her sayıdan kendi değeri kadar kart var: 12'den 12, 1'den 1, 0'dan 1 tane.</li><li>Elindeki bir sayıyı tekrar çekersen <b>patlarsın</b>, o tur 0 puan.</li><li><b>7 farklı sayı</b> toplarsan tur anında biter, +15 bonus.</li></ul>
