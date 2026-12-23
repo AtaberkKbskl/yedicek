@@ -22,6 +22,7 @@
   --coral:#ff5d73; --coral-ink:#2a0d14; --mint:#5fe0b1; --gold:#f5c451; --gold-sh:#b88d2a; --ice:#8fd8f7; --flame:#ff8a3d; --leaf:#7bd389;
   --card-bg:#f1eee6; --card-dark:#131019; --card-ink:#2a2140; --bust:#ff4d5e; --bust-bg:#3a1428; --bust-2:#5a1a33;
   --display:'Bungee','Arial Black',Impact,system-ui,sans-serif;
+  --case:uppercase; /* Bungee küçük i'yi noktasız I çizer; lang=tr ile büyütünce İ olur */
   --card-font:'Unbounded','Arial Black',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --body:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -37,7 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .app.theme-cini{--card-bg:#f4f8fb}
 .app.theme-kahve{--card-bg:#f3e3c3}
 .screen{flex:1;display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
-.h1{font-family:var(--display);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+.h1{font-family:var(--display);text-transform:var(--case);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
 .eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--label);font-weight:600}
 .muted{color:var(--muted)}
 .row{display:flex;align-items:center;gap:12px}
@@ -209,7 +210,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .brand .mark span{position:absolute;border-radius:5px;box-sizing:border-box}
 .brand .mark .m1{left:2px;top:6px;width:22px;height:30px;background:var(--card-bg);box-shadow:inset 0 0 0 2px #4d6bff;transform:rotate(-12deg)}
 .brand .mark .m2{left:14px;top:2px;width:24px;height:32px;background:var(--gold);transform:rotate(10deg);display:grid;place-items:center;font-family:var(--display);font-size:16px;color:var(--card-ink)}
-.brand b{font-family:var(--display);font-weight:400;font-size:22px}
+.brand b{font-family:var(--display);text-transform:var(--case);font-weight:400;font-size:22px}
 .resume{background:var(--felt-2);border:2px solid var(--gold);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .resume .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .resume .hd .eyebrow{color:var(--gold);font-weight:700}
@@ -232,7 +233,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .daily-b .k{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
 .daily-b b{font-size:17px}
 .daily-b small{font-size:13px}
-.daily-b .go{font-family:var(--display);font-size:15px;background:#1d2a12;color:var(--leaf);padding:8px 12px;border-radius:12px;flex:none}
+.daily-b .go{font-family:var(--display);text-transform:var(--case);font-size:15px;background:#1d2a12;color:var(--leaf);padding:8px 12px;border-radius:12px;flex:none}
 .qts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qt{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--seat);border:2px solid var(--line);border-radius:16px;padding:14px 6px;font-weight:600;font-size:14px}
 
@@ -471,7 +472,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 /* Tur sonu / kazanan */
 .f7banner{display:flex;align-items:center;gap:14px;background:var(--gold);color:var(--card-ink);border-radius:18px;padding:14px 16px}
 .f7banner .card{transform:rotate(-6deg);width:48px;height:66px;border:2px solid var(--card-ink)}
-.f7banner b{font-family:var(--display);font-weight:400;font-size:17px;display:block}
+.f7banner b{font-family:var(--display);text-transform:var(--case);font-weight:400;font-size:17px;display:block}
 .f7banner span{font-size:14px}
 .srow{display:flex;flex-direction:column;gap:8px;background:var(--seat);border:2px solid transparent;border-radius:14px;padding:12px 14px}
 .srow.lead{border-color:var(--gold)}
@@ -713,7 +714,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
    Masa düzeni (.tbl, .seat) temadan bağımsız sınıflardır; online misafir ev sahibinin düzenini kendi paletiyle görür. */
 :root[data-look=cuha]{--felt:#0f1c17;--felt-2:#1a3328;--seat:#172a21;--line:#2d4a3c;--ink:#f4eedf;--muted:#c9d4cc;--label:#a9bbaf;--faint:#80978a;
   --coral:#e8654a;--coral-ink:#1a1410;--mint:#8fd9b6;--gold:#e0b85a;--gold-sh:#a07e2e;--ice:#7cc4e8;--flame:#ec8a4a;--leaf:#f4eedf;--card-ink:#1a1410;--bust:#e8654a;
-  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--card-font:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --case:none;--display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--card-font:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --bgpat:radial-gradient(90% 50% at 50% -8%,rgba(46,122,91,.35),transparent 65%),radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.35))}
 [data-look=cuha] .h1,[data-look=cuha] .brand b{letter-spacing:-.02em}
 [data-look=cuha] .btn.hit{background:var(--gold);color:var(--card-ink);box-shadow:0 5px 0 var(--gold-sh)}
