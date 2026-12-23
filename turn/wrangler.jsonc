@@ -1,0 +1,11 @@
+{
+  "name": "yedicek-turn",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // IP başına dakikada 30 istek (mobil ağlarda birçok oyuncu aynı IP'yi paylaşır)
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "7001", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

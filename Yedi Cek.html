@@ -1171,6 +1171,18 @@ function loadPeer(){
   if(window.Peer)return Promise.resolve();
   return new Promise((res,rej)=>{const s=document.createElement('script');s.src=PEER_URL;s.onload=res;s.onerror=()=>rej(new Error('PeerJS'));document.head.appendChild(s)});
 }
+// İki ağ doğrudan bağlanamazsa trafik TURN sunucusundan geçer. Kısa ömürlü kimliği turn/ Worker'ı verir;
+// adres boşsa ya da yanıt gelmezse yalnızca STUN ile doğrudan bağlantı denenir.
+const TURN_API='https://yedicek-turn.fouragames.workers.dev/ice';
+async function peerOpts(){
+  let iceServers=[{urls:'stun:stun.l.google.com:19302'}];
+  if(TURN_API){
+    const stop=new AbortController(),t=setTimeout(()=>stop.abort(),4000);
+    try{const r=await fetch(TURN_API,{signal:stop.signal}),d=r.ok&&await r.json();if(d&&Array.isArray(d.iceServers)&&d.iceServers.length)iceServers=d.iceServers}catch(e){}
+    clearTimeout(t);
+  }
+  return{config:{iceServers}};
+}
 function netSend(m){
   if(NET.role!=='host')return;
   NET.conns.forEach(({conn})=>{try{conn.send(m)}catch(e){}});
@@ -1202,7 +1214,7 @@ function applyWho(){
 async function hostRoom(){
   try{await loadPeer()}catch(e){toast('Online oyun için internet gerekli');return}
   NET.code=newCode();
-  const peer=new window.Peer(roomId(NET.code));
+  const peer=new window.Peer(roomId(NET.code),await peerOpts());
   peer.on('open',()=>{NET.role='host';NET.peer=peer;S.setup.guests=[];S.screen='setup';closeLayer();render();toast(`Oda açıldı: ${NET.code}`,'ok')});
   peer.on('error',e=>{if(e&&e.type==='unavailable-id'){try{peer.destroy()}catch(x){}hostRoom();return}toast('Bağlantı hatası, tekrar dene')});
   peer.on('connection',conn=>{
@@ -1249,7 +1261,7 @@ async function joinRoom(code,name){
   if(code.length!==4){toast('Oda kodu 4 karakter olmalı');return}
   try{localStorage.setItem('yedicek-name',name||'')}catch(e){}
   try{await loadPeer()}catch(e){toast('Online oyun için internet gerekli');return}
-  const peer=new window.Peer();
+  const peer=new window.Peer(await peerOpts());
   // İki ağ doğrudan bağlanamazsa PeerJS hata vermeden bekler; süre dolunca oyuncuya söyle
   const late=setTimeout(()=>{try{peer.destroy()}catch(e){}toast('Odaya bağlanılamadı. Aynı Wi-Fi ağında tekrar deneyin')},15000);
   peer.on('open',id=>{
